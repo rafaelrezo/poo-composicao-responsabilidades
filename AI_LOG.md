@@ -1,10 +1,8 @@
-# Registro de uso de IA
+# AI_LOG.md
 
-Para cada uso, registre:
+## Ferramenta
+- Assistente LLM
 
-- pedido feito ao agente;
-- sugestão aceita ou rejeitada;
-- alteração realizada pelo estudante;
-- justificativa técnica.
-
-Se não usar IA, declare isso explicitamente.
+## Uso
+- Utilizado para debugar mensagens de erro do compilador g++ causadas por divergência de nomes de métodos (`obterTemperatura` vs `valor`) e falta de delimitadores de escopo no código C++.
+- Auxílio na sintaxe de imports do Python entre arquivos do mesmo diretório.
