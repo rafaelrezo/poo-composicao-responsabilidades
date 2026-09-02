@@ -1,8 +1,15 @@
 #include "alarme_termico.hpp"
 
-void AlarmeTermico::avaliar(double temperatura) {
-    (void)temperatura;
-    // TODO checkpoint 01: aplicar os limites sem perder o estado intermediario.
+AlarmeTermico::AlarmeTermico() : _ligado(false) {}
+
+bool AlarmeTermico::estaLigado() const {
+    return _ligado;
 }
 
-bool AlarmeTermico::estaLigado() const { return ligado_; }
+void AlarmeTermico::avaliar(double temperatura) {
+    if (temperatura > 45.0) {
+        _ligado = true;
+    } else if (temperatura < 40.0) {
+        _ligado = false;
+    }
+}
