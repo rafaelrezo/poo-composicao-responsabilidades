@@ -1,14 +1,21 @@
 #include "estacao_meteorologica.hpp"
 
-EstacaoMeteorologica::EstacaoMeteorologica(const std::string& tag, double temperaturaInicial)
-    : sensor_(tag, temperaturaInicial) {
+EstacaoMeteorologica::EstacaoMeteorologica(std::string tag, double valorInicial) 
+    : _sensor(tag, valorInicial), _alarme() {}
+
+double EstacaoMeteorologica::temperatura() const {
+    return _sensor.valor();
 }
 
-bool EstacaoMeteorologica::registrarTemperatura(double temperatura) {
-    (void)temperatura;
-    // TODO checkpoint 02: atualizar sensor e avaliar alarme somente se aceito.
-    return false;
+bool EstacaoMeteorologica::alarmeLigado() const {
+    return _alarme.estaLigado();
 }
 
-double EstacaoMeteorologica::temperatura() const { return sensor_.valor(); }
-bool EstacaoMeteorologica::alarmeLigado() const { return alarme_.estaLigado(); }
+bool EstacaoMeteorologica::registrarTemperatura(double leitura) {
+    bool sucesso = _sensor.atualizar(leitura);
+    if (!sucesso) {
+        return false;
+    }
+    _alarme.avaliar(_sensor.valor());
+    return true;
+}

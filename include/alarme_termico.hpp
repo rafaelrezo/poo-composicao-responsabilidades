@@ -2,12 +2,15 @@
 #define ALARME_TERMICO_HPP
 
 class AlarmeTermico {
-public:
-    void avaliar(double temperatura);
-    bool estaLigado() const;
-
 private:
-    bool ligado_{false};
+    bool _ligado; 
+
+public:
+    AlarmeTermico();
+    
+    bool estaLigado() const; 
+    
+    void avaliar(double temperatura); 
 };
 
 #endif
