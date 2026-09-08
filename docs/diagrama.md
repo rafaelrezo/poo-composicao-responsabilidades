@@ -10,10 +10,17 @@ classDiagram
         +valor() double
     }
     class AlarmeTermico {
-        %% TODO: estado e operações públicas
+        --_ligado: bool
+        +avaliar(temperatura) None
+        +ligado() bool
     }
     class EstacaoMeteorologica {
-        %% TODO: partes e operações públicas
+        -_sensor: SensorTemperatura
+        -_alarme: AlarmeTermico
+        +registrar_temperatura(temperatura) bool
+        +temperatura() float
+        +alarme_ligado() bool
     }
-    %% TODO: composição e multiplicidades
+    EstacaoMeteorologica "1" *-- "1" SensorTemperatura
+    EstacaoMeteorologica "1" *-- "1" AlarmeTermico
 ```
