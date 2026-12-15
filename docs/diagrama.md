@@ -1,19 +1,26 @@
 # Diagrama da estação meteorológica
 
-Complete as relações, multiplicidades, atributos e operações que faltam. O diagrama final deve corresponder ao código entregue.
-
 ```mermaid
 classDiagram
     class SensorTemperatura {
+        -tag_: string
         -valor_: double
         +atualizar(valor) bool
         +valor() double
+        +tag() string
     }
     class AlarmeTermico {
-        %% TODO: estado e operações públicas
+        -ligado_: bool
+        +avaliar(temperatura) void
+        +estaLigado() bool
     }
     class EstacaoMeteorologica {
-        %% TODO: partes e operações públicas
+        -sensor_: SensorTemperatura
+        -alarme_: AlarmeTermico
+        +registrarTemperatura(temperatura) bool
+        +temperatura() double
+        +alarmeLigado() bool
     }
-    %% TODO: composição e multiplicidades
+    EstacaoMeteorologica "1" *-- "1" SensorTemperatura : sensor_
+    EstacaoMeteorologica "1" *-- "1" AlarmeTermico : alarme_
 ```
